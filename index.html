@@ -1,0 +1,422 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>CO-Event Campus Edition</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: a single phone-width app column, centered on desktop, with a fixed bottom tab bar. */
+:root{
+  --bg:#EEF1F7; --surface:#FFFFFF; --surface-2:#F5F7FB; --line:#DCE2EE;
+  --ink:#172238; --muted:#5D6880; --primary:#2447D6; --primary-ink:#FFFFFF; --primary-soft:#E4EAFD;
+  --cert:#B5651D; --cert-soft:#FBEEDF; --ok:#1F8A55; --ok-soft:#E1F4EA; --warn:#B23A3A;
+  --stage:#D9DFEC;
+  --f-ui:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1524; --surface:#18213A; --surface-2:#1E2844; --line:#2B3657;
+  --ink:#E8ECF6; --muted:#A1AAC2; --primary:#7D96FF; --primary-ink:#0D1530; --primary-soft:#26346A;
+  --cert:#F0A660; --cert-soft:#3A2A1C; --ok:#5ACB91; --ok-soft:#173A2A; --warn:#F08080; --stage:#0A0F1B; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1524; --surface:#18213A; --surface-2:#1E2844; --line:#2B3657;
+  --ink:#E8ECF6; --muted:#A1AAC2; --primary:#7D96FF; --primary-ink:#0D1530; --primary-soft:#26346A;
+  --cert:#F0A660; --cert-soft:#3A2A1C; --ok:#5ACB91; --ok-soft:#173A2A; --warn:#F08080; --stage:#0A0F1B; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--stage);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.45}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.app{position:relative;max-width:430px;margin:0 auto;height:100%;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+@media (min-width:500px){.app{height:calc(100% - 32px);margin-block:16px;border-radius:28px;box-shadow:0 20px 60px rgba(10,20,50,.25)}}
+.screen>*{flex-shrink:0}
+.screen{flex:1;overflow-y:auto;padding-block:38px 96px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+.screen.no-tab{padding-bottom:24px}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1{font-size:24px;font-weight:800;letter-spacing:-.01em}
+h2{font-size:18px;font-weight:700}
+h3{font-size:15px;font-weight:700}
+p{margin:0}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.mono{font-family:var(--f-mono);font-size:13px}
+.proto{position:absolute;top:10px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:10px;letter-spacing:.08em;text-transform:uppercase;background:var(--cert-soft);color:var(--cert);padding:3px 8px;border-radius:99px;font-weight:700;z-index:5}
+
+/* login */
+.login{justify-content:center;gap:28px;text-align:left}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-mark{width:44px;height:44px;border-radius:12px;background:var(--primary);color:var(--primary-ink);display:grid;place-items:center;font-weight:800;font-size:18px}
+.brand b{font-size:20px;font-weight:800}
+.brand span{display:block;font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.hero-copy h1{font-size:28px;line-height:1.15}
+.benefits{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.benefits li{display:flex;gap:10px;align-items:flex-start}
+.benefits svg{flex:none;margin-top:2px;color:var(--primary)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:14px 18px;font-weight:700;font-size:15px;min-height:48px}
+.btn-primary{background:var(--primary);color:var(--primary-ink)}
+.btn-primary:disabled{opacity:.45;cursor:not-allowed}
+.btn-ghost{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.btn-block{width:100%}
+.note{font-size:12.5px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;gap:8px}
+
+/* home */
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;font-weight:800;border:0}
+.search{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 12px;min-height:46px}
+.search input{border:0;background:transparent;flex:1;min-width:0;outline:none;padding:12px 0}
+.search svg{color:var(--muted);flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:7px 14px;font-weight:600;font-size:13.5px}
+.chip.all{display:inline-flex;align-items:center;gap:6px;border-radius:8px;padding:7px 12px;border-width:1.5px;border-color:var(--ink);font-weight:700}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{border:0;background:transparent;border-radius:9px;padding:8px 4px;font-weight:600;font-size:13px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.list{display:flex;flex-direction:column;gap:10px}
+.count{font-size:13px;color:var(--muted);font-weight:600}
+.ev{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:start;text-align:left;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px}
+.date{border-radius:10px;background:var(--primary-soft);color:var(--primary);text-align:center;padding:6px 0;line-height:1.1}
+.date b{display:block;font-size:20px;font-weight:800}
+.date span{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.ev-body{min-width:0;display:flex;flex-direction:column;gap:4px}
+.ev-title{font-weight:700;font-size:15px}
+.ev-meta{font-size:12.5px;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tag{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--surface-2);color:var(--muted)}
+.tag.cert{background:var(--cert-soft);color:var(--cert)}
+.tag.ok{background:var(--ok-soft);color:var(--ok)}
+.empty{text-align:center;padding:28px 12px;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:var(--r)}
+
+/* detail */
+.back{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;font-weight:700;color:var(--muted);padding:6px 0;align-self:flex-start}
+.detail-head{display:flex;flex-direction:column;gap:8px}
+.kv{display:grid;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.kv div{display:grid;grid-template-columns:28px 1fr;gap:8px;padding:12px;border-bottom:1px solid var(--line);align-items:start}
+.kv div:last-child{border-bottom:0}
+.kv svg{color:var(--primary);margin-top:1px}
+.kv small{display:block;color:var(--muted);font-size:12px}
+.bar{height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--primary)}
+.sticky-cta{position:sticky;bottom:0;margin-top:auto;padding-top:12px;background:linear-gradient(to bottom,transparent,var(--bg) 30%)}
+
+/* sheet */
+.scrim{position:absolute;inset:0;background:rgba(8,14,30,.5);display:flex;align-items:flex-end;z-index:20}
+.sheet{background:var(--surface);width:100%;border-radius:22px 22px 0 0;padding:20px max(16px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:14px;max-height:92%;overflow-y:auto}
+.grab{width:40px;height:4px;border-radius:9px;background:var(--line);align-self:center}
+.field{display:grid;gap:2px;padding:10px 12px;background:var(--surface-2);border-radius:10px}
+.field small{color:var(--muted);font-size:12px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13.5px}
+.consent input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--primary)}
+
+/* success */
+.success{align-items:center;text-align:center;justify-content:center}
+.big-check{width:76px;height:76px;border-radius:50%;background:var(--ok-soft);color:var(--ok);display:grid;place-items:center}
+.ticket{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;text-align:left;display:grid;gap:8px}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.switch{position:relative;width:46px;height:28px;flex:none}
+.switch input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.switch span{position:absolute;inset:0;pointer-events:none;border-radius:99px;background:var(--line);transition:background .2s}
+.switch span::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:#fff;top:3px;left:3px;transition:transform .2s}
+.switch input:checked+span{background:var(--ok)}
+.switch input:checked+span::after{transform:translateX(18px)}
+.switch input:focus-visible+span{outline:2px solid var(--primary);outline-offset:2px}
+
+/* vault */
+.vault-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:left}
+.stat b{display:block;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.stat span{font-size:11.5px;color:var(--muted);font-weight:600}
+.cert-item{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;text-align:left;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px}
+.seal{width:44px;height:44px;border-radius:50%;background:var(--cert-soft);color:var(--cert);display:grid;place-items:center}
+.cert-item .chev{color:var(--muted)}
+.certificate{background:var(--surface);border-radius:14px;padding:20px 18px;border:6px double var(--cert);display:grid;gap:10px;text-align:center;color:var(--ink)}
+.certificate .lbl{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--cert);font-weight:800}
+.certificate .name{font-size:22px;font-weight:800}
+.certificate .role{display:inline-block;justify-self:center;background:var(--cert-soft);color:var(--cert);font-weight:800;padding:3px 12px;border-radius:99px;font-size:13px}
+
+/* tabs */
+.tabbar{position:absolute;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));z-index:10}
+.tabbar button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;font-size:11.5px;font-weight:700;color:var(--muted);position:relative}
+.tabbar button[aria-current="page"]{color:var(--primary)}
+.badge{position:absolute;top:2px;left:calc(50% + 6px);background:var(--cert);color:#fff;font-size:10px;border-radius:99px;padding:0 5px;min-width:16px;line-height:16px}
+.subtabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+.subtabs button{border:0;background:transparent;padding:10px;font-weight:700;color:var(--muted);border-bottom:2px solid transparent}
+.subtabs button[aria-selected="true"]{color:var(--ink);border-color:var(--primary)}
+
+.toast{position:absolute;left:16px;right:16px;bottom:84px;background:var(--ink);color:var(--bg);padding:12px 14px;border-radius:12px;font-weight:600;font-size:14px;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+@media (prefers-reduced-motion:no-preference){.sheet{animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.6}}}
+</style>
+
+<div class="app" id="app">
+  <div class="proto" aria-label="Prototype MVP">Prototype MVP</div>
+  <main id="view" class="screen"></main>
+  <nav class="tabbar" id="tabbar" hidden aria-label="Menu utama"></nav>
+  <div id="overlay"></div>
+  <div id="toast" class="toast" role="status" hidden></div>
+</div>
+
+<script>
+const TODAY = new Date(2026, 11, 1); // prototype memakai tanggal tetap: Selasa, 1 Desember 2026
+const I = {
+  grid:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+  search:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+  home:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+  ticket:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8a2 2 0 0 0 0 4v0a2 2 0 0 1 0 4v2h18v-2a2 2 0 0 1 0-4 2 2 0 0 0 0-4V6H3z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg>',
+  cert:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></svg>',
+  user:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg>',
+  check:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 5 5L20 7"/></svg>',
+  bigcheck:'<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 5 5L20 7"/></svg>',
+  cal:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+  pin:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>',
+  people:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c.8-3.5 3.6-5 7-5s6.2 1.5 7 5M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .6 3.4 2.2 4 5"/></svg>',
+  org:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6"/></svg>',
+  shield:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>',
+  left:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg>',
+  right:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>',
+  g:'<svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#fff"/><path d="M17.6 12.2c0-.4 0-.8-.1-1.2H12v2.3h3.1a2.7 2.7 0 0 1-1.1 1.7v1.5h1.9c1.1-1 1.7-2.5 1.7-4.3z" fill="#4285F4"/><path d="M12 18c1.6 0 2.9-.5 3.9-1.4L14 15c-.5.4-1.2.6-2 .6-1.5 0-2.8-1-3.3-2.4h-2v1.5A6 6 0 0 0 12 18z" fill="#34A853"/><path d="M8.7 13.2a3.6 3.6 0 0 1 0-2.4V9.3h-2a6 6 0 0 0 0 5.4z" fill="#FBBC05"/><path d="M12 8.4c.9 0 1.6.3 2.2.9l1.7-1.7A6 6 0 0 0 6.7 9.3l2 1.5C9.2 9.4 10.5 8.4 12 8.4z" fill="#EA4335"/></svg>'
+};
+
+const USER = {name:'Rizky Pratama', npm:'233040101', email:'233040101@mail.unpas.ac.id', prodi:'Teknik Informatika'};
+
+const EVENTS = [
+ {id:'e1', title:'Membangun Portofolio Developer untuk Magang', cat:'Webinar', topic:'Teknologi karier', org:'HMTIF', date:'2026-12-02', time:'13.00–15.00 WIB', place:'Online (Zoom)', quota:200, filled:143, cert:true, desc:'Praktisi rekrutmen dan alumni berbagi cara menyusun portofolio GitHub dan CV yang dilirik perusahaan teknologi untuk program magang 2027.'},
+ {id:'e2', title:'Dasar Keamanan Siber untuk Mahasiswa', cat:'Webinar', topic:'Teknologi keamanan data', org:'UKM Riset Teknologi', date:'2026-12-04', time:'09.00–11.30 WIB', place:'Online (Google Meet)', quota:150, filled:97, cert:true, desc:'Mengenal phishing, kata sandi yang aman, dan cara menjaga data pribadi di akun kampus dan media sosial.'},
+ {id:'e3', title:'Open Recruitment Panitia Dies Natalis', cat:'Kepanitiaan', topic:'Organisasi', org:'BEM Universitas', date:'2026-12-06', time:'Pendaftaran ditutup 23.59 WIB', place:'Sekretariat BEM', quota:60, filled:41, cert:true, desc:'Dibuka 6 divisi: acara, humas, logistik, dokumentasi, konsumsi, dan keamanan. Panitia mendapat sertifikat kepanitiaan.'},
+ {id:'e4', title:'Seminar Kewirausahaan Digital: Dari Ide ke MVP', cat:'Seminar', topic:'Bisnis startup', org:'BEM Fakultas Teknik', date:'2026-12-09', time:'08.30–12.00 WIB', place:'Aula Fakultas Teknik', quota:250, filled:188, cert:true, desc:'Founder startup lokal membahas validasi ide, Lean Canvas, dan membangun MVP dengan biaya kecil.'},
+ {id:'e5', title:'UI/UX Design Competition 2026', cat:'Lomba', topic:'Teknologi desain', org:'HMTIF', date:'2026-12-12', time:'Batas karya 23.59 WIB', place:'Online, final di Lab Multimedia', quota:80, filled:52, cert:true, desc:'Rancang aplikasi untuk masalah kampus. Tim 2–3 orang. Hadiah total Rp6.000.000 dan sertifikat untuk semua peserta.'},
+ {id:'e6', title:'Workshop Git & GitHub untuk Pemula', cat:'Workshop', topic:'Teknologi pemrograman', org:'Kelompok Studi Programming', date:'2026-12-15', time:'13.00–16.00 WIB', place:'Lab Komputer 3', quota:40, filled:38, cert:true, desc:'Praktik langsung: commit, branch, pull request, dan kolaborasi tim. Bawa laptop sendiri.'},
+ {id:'e7', title:'Malam Akustik Kampus', cat:'Hiburan', topic:'Musik', org:'UKM Musik', date:'2026-12-18', time:'19.00–22.00 WIB', place:'Plaza Kampus', quota:300, filled:120, cert:false, desc:'Penampilan band dan solois mahasiswa. Terbuka untuk umum, gratis.'},
+ {id:'e8', title:'Lomba Esai Nasional Pemuda & Teknologi', cat:'Lomba', topic:'Menulis teknologi', org:'UKM Penalaran', date:'2027-01-20', time:'Batas naskah 23.59 WIB', place:'Online', quota:500, filled:76, cert:true, desc:'Tema: peran teknologi dalam pendidikan. Terbuka untuk mahasiswa seluruh Indonesia.'}
+];
+
+const CERTS0 = [
+ {id:'CE-2026-HMTIF-0912', event:'Hackathon Kampus 2026', cat:'Lomba', org:'HMTIF', date:'2026-09-14', role:'Juara 2'},
+ {id:'CE-2026-RTK-1021', event:'Webinar Cloud Computing 101', cat:'Webinar', org:'UKM Riset Teknologi', date:'2026-10-21', role:'Peserta'},
+ {id:'CE-2026-BEM-0820', event:'PKKMB 2026', cat:'Kepanitiaan', org:'BEM Universitas', date:'2026-08-20', role:'Panitia – Divisi Acara'},
+ {id:'CE-2026-FT-0815', event:'Seminar Nasional Transformasi Digital UMKM', cat:'Seminar', org:'BEM Fakultas Teknik', date:'2026-08-15', role:'Peserta'},
+ {id:'CE-2026-KSP-0318', event:'Workshop Figma untuk Pemula', cat:'Workshop', org:'Kelompok Studi Programming', date:'2026-03-18', role:'Peserta'}
+];
+
+const CATS = ['Semua','Webinar','Seminar','Workshop','Lomba','Kepanitiaan','Hiburan'];
+const BLN = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const BULAN = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const HARI = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+
+let S;
+function fresh(){ return {screen:'login', q:'', cat:'Semua', when:'all', eventId:null, regs:{}, reminders:{}, certs:CERTS0.slice(), myTab:'up', certQ:'', lastCode:null}; }
+S = fresh();
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const d = s => { const [y,m,dd] = s.split('-').map(Number); return new Date(y, m-1, dd); };
+const fmtLong = s => { const x = d(s); return `${HARI[x.getDay()]}, ${x.getDate()} ${BULAN[x.getMonth()]} ${x.getFullYear()}`; };
+const fmtShort = s => { const x = d(s); return `${x.getDate()} ${BLN[x.getMonth()]} ${x.getFullYear()}`; };
+
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 2600); }
+function go(screen, extra){ Object.assign(S, extra||{}, {screen}); closeSheet(); render(); $('#view').scrollTop = 0; }
+
+function filtered(){
+  const q = S.q.trim().toLowerCase();
+  const end = new Date(TODAY); end.setDate(end.getDate() + 6);
+  return EVENTS.filter(e => {
+    if (S.cat !== 'Semua' && e.cat !== S.cat) return false;
+    const x = d(e.date);
+    if (S.when === 'week' && x > end) return false;
+    if (S.when === 'month' && (x.getMonth() !== TODAY.getMonth() || x.getFullYear() !== TODAY.getFullYear())) return false;
+    if (q && !(e.title + ' ' + e.cat + ' ' + e.topic + ' ' + e.org).toLowerCase().includes(q)) return false;
+    return true;
+  }).sort((a,b) => d(a.date) - d(b.date));
+}
+
+function evCard(e){
+  const x = d(e.date), reg = S.regs[e.id];
+  return `<button class="ev" data-open="${e.id}" aria-label="${esc(e.title)}">
+    <div class="date"><b>${x.getDate()}</b><span>${BLN[x.getMonth()]}</span></div>
+    <div class="ev-body">
+      <span class="ev-title">${esc(e.title)}</span>
+      <span class="ev-meta">${esc(e.org)} · ${esc(e.place)}</span>
+      <span class="tags"><span class="tag">${e.cat}</span>${e.cert?'<span class="tag cert">Sertifikat</span>':''}${reg?'<span class="tag ok">Terdaftar</span>':''}</span>
+    </div></button>`;
+}
+
+const V = {
+login(){
+  return `<div class="screen login no-tab" style="padding:0;flex:1">
+    <div class="brand"><div class="brand-mark">CO</div><div><b>CO-Event</b><span>Campus Edition</span></div></div>
+    <div class="hero-copy" style="display:grid;gap:10px"><h1>Semua event kampus, satu tempat.</h1><p class="muted">Temukan event, daftar sekali klik, dan simpan semua sertifikatmu untuk SKPK.</p></div>
+    <ul class="benefits">
+      <li>${I.check}<span>Katalog webinar, lomba, seminar, dan kepanitiaan dari Ormawa</span></li>
+      <li>${I.check}<span>Daftar tanpa mengisi formulir berulang</span></li>
+      <li>${I.check}<span>Sertifikat tersimpan otomatis di profilmu</span></li>
+    </ul>
+    <div style="display:grid;gap:12px">
+      <button class="btn btn-primary btn-block" id="login">${I.g} Masuk dengan email kampus</button>
+      <div class="note">${I.shield}<span>Kami hanya memakai nama, NPM, dan email kampus. Kata sandi tidak pernah diminta di aplikasi ini. Prototype ini memakai akun contoh.</span></div>
+    </div></div>`;
+},
+home(){
+  const list = filtered();
+  return `<div class="topbar"><div><p class="muted small">Halo, ${USER.name.split(' ')[0]}</p><h1>Event kampus</h1></div><button class="avatar" data-tab="profile" aria-label="Profil">${USER.name[0]}</button></div>
+  <label class="search">${I.search}<input id="q" type="search" placeholder="Cari event, topik, atau Ormawa" value="${esc(S.q)}" aria-label="Cari event"></label>
+  <div class="chips" role="group" aria-label="Kategori">${CATS.map(c => c==='Semua'
+    ? `<button class="chip all" data-cat="Semua" aria-pressed="${S.cat===c}">${I.grid}Semua</button>`
+    : `<button class="chip" data-cat="${c}" aria-pressed="${S.cat===c}">${c}</button>`).join('')}</div>
+  <div class="seg" role="group" aria-label="Waktu">${[['all','Semua waktu'],['week','Minggu ini'],['month','Bulan ini']].map(([k,l]) => `<button data-when="${k}" aria-pressed="${S.when===k}">${l}</button>`).join('')}</div>
+  <p class="count">${list.length} event ditemukan</p>
+  <div class="list">${list.length ? list.map(evCard).join('') : `<div class="empty"><b>Tidak ada event yang cocok.</b><br><span class="small">Coba kata kunci lain atau pilih "Semua".</span></div>`}</div>`;
+},
+detail(){
+  const e = EVENTS.find(x => x.id === S.eventId), reg = S.regs[e.id], pct = Math.round(e.filled / e.quota * 100), left = e.quota - e.filled;
+  return `<button class="back" data-back>${I.left} Kembali</button>
+  <div class="detail-head"><span class="tags" style="margin:0"><span class="tag">${e.cat}</span>${e.cert?'<span class="tag cert">Sertifikat digital</span>':'<span class="tag">Tanpa sertifikat</span>'}</span><h1>${esc(e.title)}</h1></div>
+  <div class="kv">
+    <div>${I.org}<span><small>Penyelenggara</small>${esc(e.org)}</span></div>
+    <div>${I.cal}<span><small>Waktu</small>${fmtLong(e.date)}<br>${e.time}</span></div>
+    <div>${I.pin}<span><small>Lokasi</small>${esc(e.place)}</span></div>
+    <div>${I.people}<span><small>Kuota</small>${e.filled + (reg?1:0)} dari ${e.quota} terisi · sisa ${left - (reg?1:0)} kursi<div class="bar"><i style="width:${pct}%"></i></div></span></div>
+  </div>
+  <div style="display:grid;gap:6px"><h3>Tentang event</h3><p class="muted">${esc(e.desc)}</p></div>
+  <div class="sticky-cta">${reg
+    ? `<button class="btn btn-ghost btn-block" data-tab="mine">${I.check} Sudah terdaftar · Lihat di Event Saya</button>`
+    : `<button class="btn btn-primary btn-block" id="daftar">Daftar</button>`}</div>`;
+},
+success(){
+  const e = EVENTS.find(x => x.id === S.eventId);
+  return `<div class="screen success no-tab" style="padding:0;flex:1">
+    <div class="big-check">${I.bigcheck}</div>
+    <div style="display:grid;gap:6px"><h1>Pendaftaran berhasil</h1><p class="muted">Kamu terdaftar di <b>${esc(e.title)}</b>. Konfirmasi juga dikirim ke ${USER.email}.</p></div>
+    <div class="ticket">
+      <div class="row"><span class="muted small">Kode pendaftaran</span><span class="mono">${S.lastCode}</span></div>
+      <div class="row"><span class="muted small">Jadwal</span><span class="small" style="text-align:right">${fmtShort(e.date)} · ${e.time}</span></div>
+      <div class="row"><span class="small"><b>Ingatkan saya H-1</b><br><span class="muted">Notifikasi sehari sebelum acara</span></span><label class="switch"><input type="checkbox" id="remind" ${S.reminders[e.id]?'checked':''} aria-label="Ingatkan saya H-1"><span></span></label></div>
+      <button class="btn btn-ghost btn-block" id="gcal">${I.cal} Tambah ke Google Calendar</button>
+    </div>
+    ${e.cert?`<p class="small muted">Setelah hadir, sertifikat akan masuk otomatis ke menu Sertifikat.</p>`:''}
+    <div style="display:grid;gap:10px;width:100%"><button class="btn btn-primary btn-block" data-tab="mine">Lihat Event Saya</button><button class="btn btn-ghost btn-block" data-tab="home">Kembali ke Beranda</button></div>
+  </div>`;
+},
+mine(){
+  const up = EVENTS.filter(e => S.regs[e.id]);
+  return `<h1>Event Saya</h1>
+  <div class="subtabs" role="tablist"><button role="tab" data-my="up" aria-selected="${S.myTab==='up'}">Akan datang (${up.length})</button><button role="tab" data-my="done" aria-selected="${S.myTab==='done'}">Riwayat (${S.certs.length})</button></div>
+  <div class="list">${S.myTab==='up'
+    ? (up.length ? up.map(evCard).join('') : `<div class="empty"><b>Belum ada event yang kamu daftar.</b><br><span class="small">Cari event di Beranda lalu tekan Daftar.</span><br><br><button class="btn btn-primary" data-tab="home">Cari event</button></div>`)
+    : S.certs.map(c => `<button class="ev" data-cert="${c.id}"><div class="date" style="background:var(--cert-soft);color:var(--cert)"><b>${d(c.date).getDate()}</b><span>${BLN[d(c.date).getMonth()]}</span></div><div class="ev-body"><span class="ev-title">${esc(c.event)}</span><span class="ev-meta">${esc(c.org)} · ${esc(c.role)}</span><span class="tags"><span class="tag">Selesai</span><span class="tag cert">Lihat sertifikat</span></span></div></button>`).join('')}</div>`;
+},
+vault(){
+  const q = S.certQ.trim().toLowerCase();
+  const list = S.certs.filter(c => !q || (c.event+' '+c.org+' '+c.role+' '+c.cat).toLowerCase().includes(q));
+  const lomba = S.certs.filter(c => c.cat === 'Lomba').length, panitia = S.certs.filter(c => c.cat === 'Kepanitiaan').length;
+  return `<div><h1>Sertifikat</h1><p class="muted small">E-Certificate Vault · tersimpan otomatis setelah kamu hadir</p></div>
+  <div class="vault-sum"><div class="stat"><b>${S.certs.length}</b><span>Total</span></div><div class="stat"><b>${lomba}</b><span>Lomba</span></div><div class="stat"><b>${panitia}</b><span>Kepanitiaan</span></div></div>
+  <label class="search">${I.search}<input id="cq" type="search" placeholder="Cari sertifikat" value="${esc(S.certQ)}" aria-label="Cari sertifikat"></label>
+  <div class="list">${list.length ? list.map(c => `<button class="cert-item" data-cert="${c.id}"><span class="seal">${I.cert}</span><span style="min-width:0;display:grid;gap:2px"><b style="font-size:14.5px">${esc(c.event)}</b><span class="ev-meta">${esc(c.role)} · ${fmtShort(c.date)}</span></span><span class="chev">${I.right}</span></button>`).join('') : `<div class="empty"><b>Sertifikat tidak ditemukan.</b><br><span class="small">Coba nama event atau penyelenggara.</span></div>`}</div>`;
+},
+profile(){
+  return `<h1>Profil</h1>
+  <div class="kv"><div>${I.user}<span><small>Nama</small>${USER.name}</span></div><div>${I.org}<span><small>NPM · Prodi</small>${USER.npm} · ${USER.prodi}</span></div><div>${I.shield}<span><small>Email kampus</small>${USER.email}</span></div></div>
+  <div class="note">${I.shield}<span>Data hanya dibagikan ke panitia event yang kamu daftar, setelah kamu menyetujuinya. Isi otomatis data lengkap belum tersedia sampai sistem keamanan selesai diverifikasi.</span></div>
+  <button class="btn btn-ghost btn-block" id="reset">Mulai ulang sesi uji</button>
+  <button class="btn btn-ghost btn-block" id="logout" style="color:var(--warn)">Keluar</button>`;
+}
+};
+
+function tabbar(){
+  const cur = {home:'home', detail:'home', mine:'mine', vault:'vault', profile:'profile'}[S.screen];
+  const up = Object.keys(S.regs).length;
+  return [['home','Beranda',I.home],['mine','Event Saya',I.ticket],['vault','Sertifikat',I.cert],['profile','Profil',I.user]]
+    .map(([k,l,ic]) => `<button data-tab="${k}" ${cur===k?'aria-current="page"':''}>${ic}${l}${k==='mine'&&up?`<span class="badge">${up}</span>`:''}</button>`).join('');
+}
+
+function render(){
+  const v = $('#view');
+  const noTab = S.screen === 'login' || S.screen === 'success';
+  v.className = 'screen' + (noTab ? ' no-tab' : '');
+  v.innerHTML = V[S.screen]();
+  const tb = $('#tabbar'); tb.hidden = noTab; if (!noTab) tb.innerHTML = tabbar();
+}
+
+function openConfirm(){
+  const e = EVENTS.find(x => x.id === S.eventId);
+  $('#overlay').innerHTML = `<div class="scrim" id="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t">
+    <div class="grab"></div>
+    <div style="display:grid;gap:4px"><h2 id="sh-t">Konfirmasi pendaftaran</h2><p class="muted small">${esc(e.title)} · ${fmtShort(e.date)}</p></div>
+    <p class="small">Data berikut diambil dari akun kampusmu. Tidak perlu mengisi formulir.</p>
+    <div class="field"><small>Nama</small>${USER.name}</div>
+    <div class="field"><small>NPM</small>${USER.npm}</div>
+    <div class="field"><small>Email kampus</small>${USER.email}</div>
+    <label class="consent"><input type="checkbox" id="agree"><span>Saya setuju data di atas dibagikan ke panitia <b>${esc(e.org)}</b> hanya untuk pendaftaran${e.cert?' dan penerbitan sertifikat':''}.</span></label>
+    <button class="btn btn-primary btn-block" id="kirim" disabled>Kirim pendaftaran</button>
+    <button class="btn btn-ghost btn-block" id="batal">Batal</button>
+  </div></div>`;
+}
+function openCert(id){
+  const c = S.certs.find(x => x.id === id);
+  $('#overlay').innerHTML = `<div class="scrim" id="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-label="Sertifikat ${esc(c.event)}">
+    <div class="grab"></div>
+    <div class="certificate">
+      <span class="lbl">Sertifikat</span>
+      <span class="small muted">diberikan kepada</span>
+      <span class="name">${USER.name}</span>
+      <span class="small muted">NPM ${USER.npm}</span>
+      <span class="role">${esc(c.role)}</span>
+      <span class="small">dalam kegiatan <b>${esc(c.event)}</b><br>diselenggarakan oleh ${esc(c.org)}, ${fmtShort(c.date)}</span>
+      <span class="mono muted">ID verifikasi: ${c.id}</span>
+    </div>
+    <button class="btn btn-primary btn-block" id="unduh">Unduh PDF</button>
+    <button class="btn btn-ghost btn-block" id="salin" data-id="${c.id}">Salin ID verifikasi</button>
+    <button class="btn btn-ghost btn-block" id="tutup">Tutup</button>
+  </div></div>`;
+}
+function closeSheet(){ $('#overlay').innerHTML = ''; }
+
+document.addEventListener('click', ev => {
+  const t = ev.target.closest('button, #scrim');
+  if (!t) return;
+  if (t.id === 'scrim' && ev.target === t) return closeSheet();
+  if (t.id === 'login') return go('home');
+  if (t.dataset.tab) return go(t.dataset.tab);
+  if (t.dataset.cat) { S.cat = t.dataset.cat; return render(); }
+  if (t.dataset.when) { S.when = t.dataset.when; return render(); }
+  if (t.dataset.open) return go('detail', {eventId: t.dataset.open});
+  if (t.hasAttribute('data-back')) return go('home');
+  if (t.dataset.my) { S.myTab = t.dataset.my; return render(); }
+  if (t.dataset.cert) return openCert(t.dataset.cert);
+  switch (t.id) {
+    case 'daftar': return openConfirm();
+    case 'batal': case 'tutup': return closeSheet();
+    case 'kirim': {
+      const e = EVENTS.find(x => x.id === S.eventId);
+      S.regs[e.id] = true; S.myTab = 'up';
+      S.lastCode = 'REG-' + e.id.toUpperCase() + '-' + String(Math.floor(1000 + Math.random()*9000));
+      return go('success');
+    }
+    case 'gcal': return toast('Simulasi: event ditambahkan ke Google Calendar.');
+    case 'unduh': return toast('Simulasi: sertifikat diunduh sebagai PDF.');
+    case 'salin': {
+      const id = t.dataset.id;
+      const done = () => toast('ID verifikasi disalin: ' + id);
+      try { navigator.clipboard.writeText(id).then(done, () => toast('ID verifikasi: ' + id)); } catch(e) { toast('ID verifikasi: ' + id); }
+      return;
+    }
+    case 'reset': S = fresh(); S.screen = 'home'; render(); return toast('Sesi uji dimulai ulang.');
+    case 'logout': S = fresh(); return render();
+  }
+});
+document.addEventListener('change', ev => {
+  if (ev.target.id === 'agree') $('#kirim').disabled = !ev.target.checked;
+  if (ev.target.id === 'remind') { S.reminders[S.eventId] = ev.target.checked; toast(ev.target.checked ? 'Pengingat H-1 aktif.' : 'Pengingat dimatikan.'); }
+});
+document.addEventListener('input', ev => {
+  if (ev.target.id === 'q' || ev.target.id === 'cq') {
+    const key = ev.target.id === 'q' ? 'q' : 'certQ', pos = ev.target.selectionStart;
+    S[key] = ev.target.value; render();
+    const el = document.getElementById(ev.target.id); el.focus(); try { el.setSelectionRange(pos, pos); } catch(e) {}
+  }
+});
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') closeSheet(); });
+render();
+</script>
+
+</body></html>
